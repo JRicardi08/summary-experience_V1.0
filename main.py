@@ -50,24 +50,57 @@ class Form(ft.Container):
         )
 
         # Row 1: Basic info
-        self.rig_name = ft.TextField(hint_text="Rig Name", width=200, height=50, border_color="#007AFF")
-        self.well_name = ft.TextField(hint_text="Well Name", width=200, height=50, border_color="#007AFF")
-        self.job_number = ft.TextField(hint_text="Job Number", width=200, height=50, border_color="#007AFF")
-        self.client = ft.TextField(hint_text="Client", width=200, height=50, border_color="#007AFF")
+        self.rig_name = ft.TextField(hint_text="Rig Name", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+        self.well_name = ft.TextField(hint_text="Well Name", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+        self.job_number = ft.TextField(hint_text="Job Number", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+        self.client = ft.TextField(hint_text="Client", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+
+        # Date pickers (added to page.overlay in did_mount; opened via calendar suffix_icon)
+        self.date_picker_in = ft.DatePicker(
+            on_change=self._on_date_in_changed,
+        )
+        self.date_picker_out = ft.DatePicker(
+            on_change=self._on_date_out_changed,
+        )
 
         # Row 2: Dates
-        self.date_in = ft.TextField(hint_text="Date In (YYYY-MM-DD)", width=200, height=50, border_color="#007AFF")
-        self.date_out = ft.TextField(hint_text="Date Out (YYYY-MM-DD)", width=200, height=50, border_color="#007AFF")
+        self.date_in = ft.TextField(
+            hint_text="Date In",
+            height=50,
+            border_color="#007AFF",
+            read_only=True,
+            suffix_icon=ft.Icons.CALENDAR_MONTH,
+            on_click=self._open_date_in_picker,
+            text_size=13,
+            dense=True,
+            expand=1,
+        )
+        self.date_out = ft.TextField(
+            hint_text="Date Out",
+            height=50,
+            border_color="#007AFF",
+            read_only=True,
+            suffix_icon=ft.Icons.CALENDAR_MONTH,
+            on_click=self._open_date_out_picker,
+            text_size=13,
+            dense=True,
+            expand=1,
+        )
         self.days_on_job = ft.TextField(
             hint_text="Days on Job",
-            width=150,
             height=50,
             border_color="#007AFF",
             input_filter=ft.InputFilter(allow=True, regex_string=r"^[0-9.]*$"),  # Integer only
+            text_size=13,
+            dense=True,
+            expand=1,
         )
         self.well_type = ft.Dropdown(
-            width=200,
+            height=50,
             border_color="#007AFF",
+            text_size=13,
+            dense=True,
+            expand=1,
             options=[
                 ft.DropdownOption("Vertical"),
                 ft.DropdownOption("Deviated"),
@@ -78,14 +111,19 @@ class Form(ft.Container):
         # Row 3: Section details
         self.section_size = ft.TextField(
             hint_text="Section Size (inches)",
-            width=200,
             height=50,
             border_color="#007AFF",
             input_filter=DECIMAL_FILTER,  # Allow decimals like 8.5, 12.25
+            text_size=13,
+            dense=True,
+            expand=1,
         )
         self.section_type = ft.Dropdown(
-            width=200,
+            height=50,
             border_color="#007AFF",
+            text_size=13,
+            dense=True,
+            expand=1,
             options=[
                 ft.DropdownOption('36"'),
                 ft.DropdownOption('26"'),
@@ -99,20 +137,26 @@ class Form(ft.Container):
 
         # Row 4: Tool details
         self.tool_category = ft.Dropdown(
-            width=200,
+            height=50,
             border_color="#007AFF",
+            text_size=13,
+            dense=True,
+            expand=1,
             options=[
                 ft.DropdownOption("RSS Push the Bit"),
                 ft.DropdownOption("RSS Point the Bit"),
                 ft.DropdownOption("Motor"),
             ],
         )
-        self.specific_tool = ft.TextField(hint_text="Specific Tool", width=200, height=50, border_color="#007AFF")
+        self.specific_tool = ft.TextField(hint_text="Specific Tool", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
 
         # Row 5: Service & Reservoir
         self.service = ft.Dropdown(
-            width=200,
+            height=50,
             border_color="#007AFF",
+            text_size=13,
+            dense=True,
+            expand=1,
             options=[
                 ft.DropdownOption("Vertical"),
                 ft.DropdownOption("Build section"),
@@ -123,8 +167,11 @@ class Form(ft.Container):
             ],
         )
         self.reservoir = ft.Dropdown(
-            width=200,
+            height=50,
             border_color="#007AFF",
+            text_size=13,
+            dense=True,
+            expand=1,
             options=[
                 ft.DropdownOption("Conventional"),
                 ft.DropdownOption("Unconventional"),
@@ -132,18 +179,20 @@ class Form(ft.Container):
         )
         self.ddi = ft.TextField(
             hint_text="DDI",
-            width=150,
             height=50,
             border_color="#007AFF",
             input_filter=DECIMAL_FILTER,  # Allow decimals
+            text_size=13,
+            dense=True,
+            expand=1,
         )
-        self.notes = ft.TextField(hint_text="Notes", width=300, height=50, border_color="#007AFF", multiline=True, min_lines=2)
+        self.notes = ft.TextField(hint_text="Notes", height=50, border_color="#007AFF", text_size=13, dense=True, multiline=True, min_lines=2, expand=1)
 
         # Data Table with all columns
         self.data_table = ft.DataTable(
             expand=True,
             border=ft.Border.all(2, "#007AFF"),
-            data_row_color={"primary_color": "#007AFF", "secondary_color": "black"},
+            data_row_color={"primary_color": "#007AFF", "secondary_color": "#2d2d2d"},
             border_radius=5,
             show_checkbox_column=True,
             columns=[
@@ -167,72 +216,92 @@ class Form(ft.Container):
             ],
         )
 
-        # Form layout with scrolling
-        self.form = ft.Container(
-            bgcolor="#222222",
-            border_radius=10,
-            padding=20,
-            content=ft.Column(
-                scroll=ft.ScrollMode.AUTO,
-                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[
-                    ft.Text("Job Information", size=18, weight="bold", color="white"),
-                    ft.Row([self.rig_name, self.well_name, self.job_number, self.client], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Text("Dates & Well Type", size=18, weight="bold", color="white"),
-                    ft.Row([self.date_in, self.date_out, self.days_on_job, self.well_type], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Text("Section Details", size=18, weight="bold", color="white"),
-                    ft.Row([self.section_size, self.section_type], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Text("Tool Details", size=18, weight="bold", color="white"),
-                    ft.Row([self.tool_category, self.specific_tool], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Text("Service & Reservoir", size=18, weight="bold", color="white"),
-                    ft.Row([self.service, self.reservoir, self.ddi], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Text("Notes", size=18, weight="bold", color="white"),
-                    ft.Row([self.notes], alignment=ft.MainAxisAlignment.CENTER, wrap=True, spacing=10),
-                    ft.Container(
-                        ft.Row(
-                            spacing=20,
-                            alignment=ft.MainAxisAlignment.CENTER,
-                            controls=[
-                                ft.TextButton(
-                                    width=100,
-                                    height=40,
-                                    icon=ft.Icons.SAVE,
-                                    icon_color="white",
-                                    style=ft.ButtonStyle(
-                                        color="white",
-                                        bgcolor="#007AFF",
-                                        shape=ft.RoundedRectangleBorder(radius=10),
-                                    ),
-                                    on_click=self.add_data,
-                                ),
-                                ft.TextButton(
-                                    width=100,
-                                    height=40,
-                                    icon=ft.Icons.UPDATE,
-                                    icon_color="white",
-                                    style=ft.ButtonStyle(
-                                        color="white",
-                                        bgcolor="#007AFF",
-                                        shape=ft.RoundedRectangleBorder(radius=10),
-                                    ),
-                                    on_click=self.update_data,
-                                ),
-                                ft.TextButton(
-                                    width=100,
-                                    height=40,
-                                    icon=ft.Icons.DELETE_OUTLINE,
-                                    icon_color="white",
-                                    style=ft.ButtonStyle(
-                                        color="white",
-                                        bgcolor="#007AFF",
-                                        shape=ft.RoundedRectangleBorder(radius=10),
-                                    ),
-                                    on_click=self.delete_data,
-                                ),
-                            ],
-                        )
+        # Row 1: date_in, rig_name, well_name, job_number, client, reservoir, ddi, notes
+        self.row1 = ft.Row(
+            controls=[
+                self.date_in,
+                self.rig_name,
+                self.well_name,
+                self.job_number,
+                self.client,
+                self.reservoir,
+                self.ddi,
+                self.notes,
+            ],
+            alignment=ft.MainAxisAlignment.SPACE_EVENLY,
+            spacing=10,
+        )
+
+        # Row 2: date_out (under date_in), days_on_job, well_type, section_size,
+        # service, section_type, tool_category, specific_tool
+        self.row2 = ft.Row(
+            controls=[
+                self.date_out,
+                self.days_on_job,
+                self.well_type,
+                self.section_size,
+                self.service,
+                self.section_type,
+                self.tool_category,
+                self.specific_tool,
+            ],
+            alignment=ft.MainAxisAlignment.SPACE_EVENLY,
+            spacing=10,
+        )
+
+        # Row 3: Save / Update / Clear buttons, paced out at the bottom of the card
+        self.row3 = ft.Row(
+            controls=[
+                ft.TextButton(
+                    width=100,
+                    height=40,
+                    icon=ft.Icons.SAVE,
+                    icon_color="white",
+                    style=ft.ButtonStyle(
+                        color="white",
+                        bgcolor="#007AFF",
+                        shape=ft.RoundedRectangleBorder(radius=10),
                     ),
-                ],
+                    on_click=self.add_data,
+                ),
+                ft.TextButton(
+                    width=100,
+                    height=40,
+                    icon=ft.Icons.UPDATE,
+                    icon_color="white",
+                    style=ft.ButtonStyle(
+                        color="white",
+                        bgcolor="#007AFF",
+                        shape=ft.RoundedRectangleBorder(radius=10),
+                    ),
+                    on_click=self.update_data,
+                ),
+                ft.TextButton(
+                    width=100,
+                    height=40,
+                    icon=ft.Icons.CLEAR,
+                    icon_color="white",
+                    style=ft.ButtonStyle(
+                        color="white",
+                        bgcolor="#007AFF",
+                        shape=ft.RoundedRectangleBorder(radius=10),
+                    ),
+                    on_click=self.clean_fields,
+                ),
+            ],
+            alignment=ft.MainAxisAlignment.SPACE_EVENLY,
+            spacing=20,
+        )
+
+        # Form layout: padded Card wrapping the 3 aligned rows
+        self.form = ft.Card(
+            content=ft.Container(
+                padding=20,
+                content=ft.Column(
+                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    spacing=20,
+                    controls=[self.row1, self.row2, self.row3],
+                ),
             ),
         )
 
@@ -251,8 +320,6 @@ class Form(ft.Container):
                             controls=[
                                 self.search_field,
                                 ft.IconButton(tooltip="Edit", icon_color="#007AFF", icon=ft.Icons.EDIT, on_click=self.edit_filled_text),
-                                ft.IconButton(tooltip="PDF", icon_color="#007AFF", icon=ft.Icons.PICTURE_AS_PDF, on_click=self.save_pdf),
-                                ft.IconButton(tooltip="Excel", icon_color="#007AFF", icon=ft.Icons.SAVE_AS, on_click=self.save_excel),
                             ],
                         ),
                     ),
@@ -265,7 +332,9 @@ class Form(ft.Container):
             ),
         )
 
-        self.content = ft.Column(
+        # --- Views (switched by the NavigationRail) ---
+
+        self.logbook_view = ft.Column(
             controls=[self.form, self.table],
             expand=True,
             alignment=ft.MainAxisAlignment.START,
@@ -273,8 +342,116 @@ class Form(ft.Container):
             scroll=ft.ScrollMode.AUTO,
         )
 
+        self.analytics_view = ft.Container(
+            bgcolor="#222222",
+            border_radius=10,
+            padding=20,
+            alignment=ft.Alignment(0, 0),
+            content=ft.Column(
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    ft.Icon(ft.Icons.SHOW_CHART, size=60, color="#007AFF"),
+                    ft.Text("Analytics Dashboard", size=24, weight="bold", color="white"),
+                    ft.Text("Interactive Plotly charts coming soon", size=16, color="#AAAAAA"),
+                ],
+            ),
+        )
+
+        self.ai_view = ft.Container(
+            bgcolor="#222222",
+            border_radius=10,
+            padding=20,
+            alignment=ft.Alignment(0, 0),
+            content=ft.Column(
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                controls=[
+                    ft.Icon(ft.Icons.ASSISTANT, size=60, color="#007AFF"),
+                    ft.Text("AI Career Assistant", size=24, weight="bold", color="white"),
+                    ft.Text("NVIDIA NIM chat coming soon", size=16, color="#AAAAAA"),
+                ],
+            ),
+        )
+
+        # Export panel: PDF / Excel buttons moved here from the table toolbar
+        self.export_panel = ft.Container(
+            bgcolor="#222222",
+            border_radius=10,
+            padding=20,
+            content=ft.Column(
+                controls=[
+                    ft.Text("Export", size=24, weight="bold", color="white"),
+                    ft.Text("Quick-export to CSV/PDF for CV generation", size=16, color="#AAAAAA"),
+                    ft.Divider(),
+                    ft.Row(
+                        spacing=20,
+                        controls=[
+                            ft.FilledButton(
+                                content="Export PDF",
+                                icon=ft.Icons.PICTURE_AS_PDF,
+                                on_click=self.save_pdf,
+                            ),
+                            ft.FilledButton(
+                                content="Export Excel",
+                                icon=ft.Icons.SAVE_AS,
+                                on_click=self.save_excel,
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        )
+
+        # Page content area (swaps views when the rail tab changes)
+        self.page_content = ft.Container(
+            content=self.logbook_view,
+            expand=True,
+        )
+
+        # Left navigation rail sidebar
+        self.content = ft.Row(
+            expand=True,
+            controls=[
+                ft.NavigationRail(
+                    selected_index=0,
+                    label_type=ft.NavigationRailLabelType.ALL,
+                    min_width=100,
+                    min_extended_width=200,
+                    group_alignment=-0.9,
+                    on_change=self.nav_change,
+                    destinations=[
+                        ft.NavigationRailDestination(
+                            icon=ft.Icons.TABLE_VIEW,
+                            selected_icon=ft.Icons.TABLE_VIEW,
+                            label="Logbook",
+                        ),
+                        ft.NavigationRailDestination(
+                            icon=ft.Icons.SHOW_CHART,
+                            selected_icon=ft.Icons.SHOW_CHART,
+                            label="Analytics",
+                        ),
+                        ft.NavigationRailDestination(
+                            icon=ft.Icons.ASSISTANT,
+                            selected_icon=ft.Icons.ASSISTANT,
+                            label="AI Assistant",
+                        ),
+                        ft.NavigationRailDestination(
+                            icon=ft.Icons.SAVE,
+                            selected_icon=ft.Icons.SAVE,
+                            label="Export",
+                        ),
+                    ],
+                ),
+                ft.VerticalDivider(width=1),
+                self.page_content,
+            ],
+        )
+
     def did_mount(self):
         """Called when the control is added to the page. Safe to call self.update() here."""
+        # Attach date pickers to the page overlay (Flet 1.x pattern)
+        self.page.overlay.append(self.date_picker_in)
+        self.page.overlay.append(self.date_picker_out)
+        self.page.update()
         self.show_data()
 
     # --- Data Operations ---
@@ -447,6 +624,37 @@ class Form(ft.Container):
                 )
         self.update()
 
+    # --- DatePicker handlers ---
+
+    def _open_date_in_picker(self, e):
+        self.date_picker_in.open = True
+        self.page.update()
+
+    def _open_date_out_picker(self, e):
+        self.date_picker_out.open = True
+        self.page.update()
+
+    def _on_date_in_changed(self, e):
+        self._apply_date(self.date_picker_in, self.date_in)
+        self._calc_days()
+
+    def _on_date_out_changed(self, e):
+        self._apply_date(self.date_picker_out, self.date_out)
+        self._calc_days()
+
+    def _apply_date(self, picker, field):
+        d = picker.value
+        if d:
+            field.value = d.strftime("%Y-%m-%d") if hasattr(d, "strftime") else str(d)
+
+    def _calc_days(self):
+        try:
+            di = datetime.datetime.strptime(self.date_in.value, "%Y-%m-%d").date()
+            do = datetime.datetime.strptime(self.date_out.value, "%Y-%m-%d").date()
+            self.days_on_job.value = str((do - di).days + 1)
+        except (ValueError, TypeError, AttributeError):
+            pass
+
     def clean_fields(self):
         for f in [
             self.rig_name,
@@ -467,6 +675,20 @@ class Form(ft.Container):
             self.notes,
         ]:
             f.value = ""
+
+    def nav_change(self, e):
+        """Switch the main content area when a NavigationRail tab is selected."""
+        idx = e.control.selected_index
+        if idx == 0:
+            self.page_content.content = self.logbook_view
+            self.show_data()
+        elif idx == 1:
+            self.page_content.content = self.analytics_view
+        elif idx == 2:
+            self.page_content.content = self.ai_view
+        elif idx == 3:
+            self.page_content.content = self.export_panel
+        self.update()
 
     # --- Export ---
 
@@ -520,6 +742,7 @@ def main(page: ft.Page):
     page.title = "Summary Experience V-1.0"
     page.window_width = 1400
     page.window_height = 900
+    page.padding = 0
     page.add(Form())
 
 
