@@ -38,6 +38,10 @@ class Form(ft.Container):
         self.data = InputManagement()
         self.selected_row = None
 
+        # Sidebar state
+        self.rail_extended = True
+        self.theme_dark = True
+
         # Search field
         self.search_field = ft.TextField(
             hint_text="Search",
@@ -50,10 +54,10 @@ class Form(ft.Container):
         )
 
         # Row 1: Basic info
-        self.rig_name = ft.TextField(hint_text="Rig Name", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
-        self.well_name = ft.TextField(hint_text="Well Name", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
-        self.job_number = ft.TextField(hint_text="Job Number", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
-        self.client = ft.TextField(hint_text="Client", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+        self.rig_name = ft.TextField(hint_text="Rig Name (e.g. GP7600)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.well_name = ft.TextField(hint_text="Well Name (e.g. XN-12)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.job_number = ft.TextField(hint_text="Job Number (e.g. AD-24)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.client = ft.TextField(hint_text="Client", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Date pickers (added to page.overlay in did_mount; opened via calendar suffix_icon)
         self.date_picker_in = ft.DatePicker(
@@ -66,8 +70,9 @@ class Form(ft.Container):
         # Row 2: Dates
         self.date_in = ft.TextField(
             hint_text="Date In",
-            height=50,
+            height=46,
             border_color="#007AFF",
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
             suffix_icon=ft.Icons.CALENDAR_MONTH,
             on_click=self._open_date_in_picker,
@@ -77,8 +82,9 @@ class Form(ft.Container):
         )
         self.date_out = ft.TextField(
             hint_text="Date Out",
-            height=50,
+            height=46,
             border_color="#007AFF",
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
             suffix_icon=ft.Icons.CALENDAR_MONTH,
             on_click=self._open_date_out_picker,
@@ -88,19 +94,21 @@ class Form(ft.Container):
         )
         self.days_on_job = ft.TextField(
             hint_text="Days on Job",
-            height=50,
+            height=46,
             border_color="#007AFF",
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=ft.InputFilter(allow=True, regex_string=r"^[0-9.]*$"),  # Integer only
             text_size=13,
             dense=True,
             expand=1,
         )
         self.well_type = ft.Dropdown(
-            height=50,
+            height=46,
             border_color="#007AFF",
             text_size=13,
             dense=True,
             expand=1,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             options=[
                 ft.DropdownOption("Vertical"),
                 ft.DropdownOption("Deviated"),
@@ -110,20 +118,22 @@ class Form(ft.Container):
 
         # Row 3: Section details
         self.section_size = ft.TextField(
-            hint_text="Section Size (inches)",
-            height=50,
+            hint_text="Section Size (inches) (e.g. 8.5)",
+            height=46,
             border_color="#007AFF",
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals like 8.5, 12.25
             text_size=13,
             dense=True,
             expand=1,
         )
         self.section_type = ft.Dropdown(
-            height=50,
+            height=46,
             border_color="#007AFF",
             text_size=13,
             dense=True,
             expand=1,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             options=[
                 ft.DropdownOption('36"'),
                 ft.DropdownOption('26"'),
@@ -137,26 +147,28 @@ class Form(ft.Container):
 
         # Row 4: Tool details
         self.tool_category = ft.Dropdown(
-            height=50,
+            height=46,
             border_color="#007AFF",
             text_size=13,
             dense=True,
             expand=1,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             options=[
                 ft.DropdownOption("RSS Push the Bit"),
                 ft.DropdownOption("RSS Point the Bit"),
                 ft.DropdownOption("Motor"),
             ],
         )
-        self.specific_tool = ft.TextField(hint_text="Specific Tool", height=50, border_color="#007AFF", text_size=13, dense=True, expand=1)
+        self.specific_tool = ft.TextField(hint_text="Specific Tool", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Row 5: Service & Reservoir
         self.service = ft.Dropdown(
-            height=50,
+            height=46,
             border_color="#007AFF",
             text_size=13,
             dense=True,
             expand=1,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             options=[
                 ft.DropdownOption("Vertical"),
                 ft.DropdownOption("Build section"),
@@ -167,32 +179,36 @@ class Form(ft.Container):
             ],
         )
         self.reservoir = ft.Dropdown(
-            height=50,
+            height=46,
             border_color="#007AFF",
             text_size=13,
             dense=True,
             expand=1,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             options=[
                 ft.DropdownOption("Conventional"),
                 ft.DropdownOption("Unconventional"),
             ],
         )
         self.ddi = ft.TextField(
-            hint_text="DDI",
-            height=50,
+            hint_text="DDI (e.g. 6.6)",
+            height=46,
             border_color="#007AFF",
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals
             text_size=13,
             dense=True,
             expand=1,
         )
-        self.notes = ft.TextField(hint_text="Notes", height=50, border_color="#007AFF", text_size=13, dense=True, multiline=True, min_lines=2, expand=1)
+        self.notes = ft.TextField(hint_text="Notes", height=46, border_color="#007AFF", text_size=13, dense=True, multiline=True, min_lines=2, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Data Table with all columns
         self.data_table = ft.DataTable(
             expand=True,
+            bgcolor="#222222",
             border=ft.Border.all(2, "#007AFF"),
             data_row_color={"primary_color": "#007AFF", "secondary_color": "#2d2d2d"},
+            heading_row_color={"primary_color": "#007AFF", "secondary_color": "#222222"},
             border_radius=5,
             show_checkbox_column=True,
             columns=[
@@ -296,9 +312,11 @@ class Form(ft.Container):
         # Form layout: padded Card wrapping the 3 aligned rows
         self.form = ft.Card(
             content=ft.Container(
+                height=320,
                 padding=20,
                 content=ft.Column(
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     spacing=20,
                     controls=[self.row1, self.row2, self.row3],
                 ),
@@ -407,40 +425,58 @@ class Form(ft.Container):
             expand=True,
         )
 
-        # Left navigation rail sidebar
+        # Theme mode toggle (sidebar footer)
+        self.theme_button = ft.IconButton(
+            icon=ft.Icons.LIGHT_MODE,
+            tooltip="Switch to light mode",
+            on_click=self._toggle_theme,
+        )
+
+        # Left navigation rail sidebar (collapsible via leading MENU toggle)
+        self.rail = ft.NavigationRail(
+            selected_index=0,
+            extended=self.rail_extended,
+            label_type=ft.NavigationRailLabelType.ALL,
+            min_width=100,
+            min_extended_width=200,
+            group_alignment=-0.9,
+            on_change=self.nav_change,
+            leading=ft.IconButton(
+                icon=ft.Icons.MENU_OPEN,
+                tooltip="Collapse sidebar",
+                on_click=self._toggle_rail,
+            ),
+            pin_leading_to_top=True,
+            trailing=self.theme_button,
+            pin_trailing_to_bottom=True,
+            destinations=[
+                ft.NavigationRailDestination(
+                    icon=ft.Icons.TABLE_VIEW,
+                    selected_icon=ft.Icons.TABLE_VIEW,
+                    label="Logbook",
+                ),
+                ft.NavigationRailDestination(
+                    icon=ft.Icons.SHOW_CHART,
+                    selected_icon=ft.Icons.SHOW_CHART,
+                    label="Analytics",
+                ),
+                ft.NavigationRailDestination(
+                    icon=ft.Icons.ASSISTANT,
+                    selected_icon=ft.Icons.ASSISTANT,
+                    label="AI Assistant",
+                ),
+                ft.NavigationRailDestination(
+                    icon=ft.Icons.SAVE,
+                    selected_icon=ft.Icons.SAVE,
+                    label="Export",
+                ),
+            ],
+        )
+
         self.content = ft.Row(
             expand=True,
             controls=[
-                ft.NavigationRail(
-                    selected_index=0,
-                    label_type=ft.NavigationRailLabelType.ALL,
-                    min_width=100,
-                    min_extended_width=200,
-                    group_alignment=-0.9,
-                    on_change=self.nav_change,
-                    destinations=[
-                        ft.NavigationRailDestination(
-                            icon=ft.Icons.TABLE_VIEW,
-                            selected_icon=ft.Icons.TABLE_VIEW,
-                            label="Logbook",
-                        ),
-                        ft.NavigationRailDestination(
-                            icon=ft.Icons.SHOW_CHART,
-                            selected_icon=ft.Icons.SHOW_CHART,
-                            label="Analytics",
-                        ),
-                        ft.NavigationRailDestination(
-                            icon=ft.Icons.ASSISTANT,
-                            selected_icon=ft.Icons.ASSISTANT,
-                            label="AI Assistant",
-                        ),
-                        ft.NavigationRailDestination(
-                            icon=ft.Icons.SAVE,
-                            selected_icon=ft.Icons.SAVE,
-                            label="Export",
-                        ),
-                    ],
-                ),
+                self.rail,
                 ft.VerticalDivider(width=1),
                 self.page_content,
             ],
@@ -454,6 +490,27 @@ class Form(ft.Container):
         self.page.update()
         self.show_data()
 
+    def _toggle_rail(self, e):
+        """Collapse / expand the left NavigationRail sidebar."""
+        self.rail.extended = not self.rail.extended
+        if self.rail.extended:
+            self.rail.leading.icon = ft.Icons.MENU_OPEN
+            self.rail.leading.tooltip = "Collapse sidebar"
+        else:
+            self.rail.leading.icon = ft.Icons.MENU
+            self.rail.leading.tooltip = "Expand sidebar"
+        self.rail.update()
+
+    def _toggle_theme(self, e):
+        """Toggle page between dark and light theme."""
+        is_dark = self.page.theme_mode == ft.ThemeMode.DARK
+        self.page.theme_mode = ft.ThemeMode.LIGHT if is_dark else ft.ThemeMode.DARK
+        self.theme_button.icon = ft.Icons.DARK_MODE if is_dark else ft.Icons.LIGHT_MODE
+        self.theme_button.tooltip = (
+            "Switch to dark mode" if is_dark else "Switch to light mode"
+        )
+        self.page.update()
+
     # --- Data Operations ---
 
     def show_data(self):
@@ -463,23 +520,23 @@ class Form(ft.Container):
                 ft.DataRow(
                     on_select_change=self.get_index,
                     cells=[
-                        ft.DataCell(ft.Text(str(row["id"]))),
-                        ft.DataCell(ft.Text(row["rig_name"] or "")),
-                        ft.DataCell(ft.Text(row["well_name"] or "")),
-                        ft.DataCell(ft.Text(row["job_number"] or "")),
-                        ft.DataCell(ft.Text(row["client"] or "")),
-                        ft.DataCell(ft.Text(row["well_type"] or "")),
-                        ft.DataCell(ft.Text(row["date_in"] or "")),
-                        ft.DataCell(ft.Text(row["date_out"] or "")),
-                        ft.DataCell(ft.Text(str(row["days_on_job"] or ""))),
-                        ft.DataCell(ft.Text(str(row["section_size"] or ""))),
-                        ft.DataCell(ft.Text(row["section_type"] or "")),
-                        ft.DataCell(ft.Text(row["tool_category"] or "")),
-                        ft.DataCell(ft.Text(row["specific_tool"] or "")),
-                        ft.DataCell(ft.Text(row["service"] or "")),
-                        ft.DataCell(ft.Text(row["reservoir"] or "")),
-                        ft.DataCell(ft.Text(str(row["ddi"] or ""))),
-                        ft.DataCell(ft.Text(row["notes"] or "")),
+                        ft.DataCell(ft.Text(str(row["ID"]))),
+                        ft.DataCell(ft.Text(row["RIG_NAME"] or "")),
+                        ft.DataCell(ft.Text(row["WELL_NAME"] or "")),
+                        ft.DataCell(ft.Text(row["JOB_NUMBER"] or "")),
+                        ft.DataCell(ft.Text(row["CLIENT"] or "")),
+                        ft.DataCell(ft.Text(row["WELL_TYPE"] or "")),
+                        ft.DataCell(ft.Text(row["DATE_IN"] or "")),
+                        ft.DataCell(ft.Text(row["DATE_OUT"] or "")),
+                        ft.DataCell(ft.Text(str(row["DAYS_ON_JOB"] or ""))),
+                        ft.DataCell(ft.Text(str(row["SECTION"] or ""))),
+                        ft.DataCell(ft.Text(row["SECTION_TYPE"] or "")),
+                        ft.DataCell(ft.Text(row["TOOL"] or "")),
+                        ft.DataCell(ft.Text(row["TOOL_NAME"] or "")),
+                        ft.DataCell(ft.Text(row["SERVICE"] or "")),
+                        ft.DataCell(ft.Text(row["RESERVOIR"] or "")),
+                        ft.DataCell(ft.Text(str(row["DDI"] or ""))),
+                        ft.DataCell(ft.Text(row["NOTES"] or "")),
                     ],
                 )
             )
@@ -492,7 +549,7 @@ class Form(ft.Container):
 
         # Check duplicate
         for row in self.data.get_info():
-            if row["rig_name"] == self.rig_name.value and row["well_name"] == self.well_name.value:
+            if row["RIG_NAME"] == self.rig_name.value and row["WELL_NAME"] == self.well_name.value:
                 return
 
         self.clean_fields()
@@ -523,7 +580,7 @@ class Form(ft.Container):
             e.control.selected = True
         row_id = int(e.control.cells[0].content.value)
         for row in self.data.get_info():
-            if row["id"] == row_id:
+            if row["ID"] == row_id:
                 self.selected_row = row
                 break
         self.update()
@@ -532,22 +589,22 @@ class Form(ft.Container):
         if not self.selected_row:
             return
         r = self.selected_row
-        self.rig_name.value = r["rig_name"]
-        self.well_name.value = r["well_name"]
-        self.job_number.value = r["job_number"]
-        self.client.value = r["client"]
-        self.well_type.value = r["well_type"]
-        self.section_size.value = str(r["section_size"]) if r["section_size"] else ""
-        self.section_type.value = r["section_type"]
-        self.tool_category.value = r["tool_category"]
-        self.specific_tool.value = r["specific_tool"]
-        self.service.value = r["service"]
-        self.reservoir.value = r["reservoir"]
-        self.date_in.value = r["date_in"]
-        self.date_out.value = r["date_out"]
-        self.days_on_job.value = str(r["days_on_job"]) if r["days_on_job"] else ""
-        self.ddi.value = str(r["ddi"]) if r["ddi"] else ""
-        self.notes.value = r["notes"]
+        self.rig_name.value = r["RIG_NAME"]
+        self.well_name.value = r["WELL_NAME"]
+        self.job_number.value = r["JOB_NUMBER"]
+        self.client.value = r["CLIENT"]
+        self.well_type.value = r["WELL_TYPE"]
+        self.section_size.value = str(r["SECTION"]) if r["SECTION"] else ""
+        self.section_type.value = r["SECTION_TYPE"]
+        self.tool_category.value = r["TOOL"]
+        self.specific_tool.value = r["TOOL_NAME"]
+        self.service.value = r["SERVICE"]
+        self.reservoir.value = r["RESERVOIR"]
+        self.date_in.value = r["DATE_IN"]
+        self.date_out.value = r["DATE_OUT"]
+        self.days_on_job.value = str(r["DAYS_ON_JOB"]) if r["DAYS_ON_JOB"] else ""
+        self.ddi.value = str(r["DDI"]) if r["DDI"] else ""
+        self.notes.value = r["NOTES"]
         self.update()
 
     def update_data(self, e):
@@ -559,7 +616,7 @@ class Form(ft.Container):
 
         self.clean_fields()
         self.data.update_info(
-            self.selected_row["id"],
+            self.selected_row["ID"],
             self.rig_name.value,
             self.well_name.value,
             self.job_number.value,
@@ -582,7 +639,7 @@ class Form(ft.Container):
     def delete_data(self, e):
         if not self.selected_row:
             return
-        self.data.delete_info(self.selected_row["id"])
+        self.data.delete_info(self.selected_row["ID"])
         self.selected_row = None
         self.show_data()
 
@@ -594,31 +651,31 @@ class Form(ft.Container):
             return
         for row in self.data.get_info():
             if (
-                search in (row["rig_name"] or "").lower()
-                or search in (row["well_name"] or "").lower()
-                or search in (row["job_number"] or "").lower()
+                search in (row["RIG_NAME"] or "").lower()
+                or search in (row["WELL_NAME"] or "").lower()
+                or search in (row["JOB_NUMBER"] or "").lower()
             ):
                 self.data_table.rows.append(
                     ft.DataRow(
                         on_select_change=self.get_index,
                         cells=[
-                            ft.DataCell(ft.Text(str(row["id"]))),
-                            ft.DataCell(ft.Text(row["rig_name"] or "")),
-                            ft.DataCell(ft.Text(row["well_name"] or "")),
-                            ft.DataCell(ft.Text(row["job_number"] or "")),
-                            ft.DataCell(ft.Text(row["client"] or "")),
-                            ft.DataCell(ft.Text(row["well_type"] or "")),
-                            ft.DataCell(ft.Text(row["date_in"] or "")),
-                            ft.DataCell(ft.Text(row["date_out"] or "")),
-                            ft.DataCell(ft.Text(str(row["days_on_job"] or ""))),
-                            ft.DataCell(ft.Text(str(row["section_size"] or ""))),
-                            ft.DataCell(ft.Text(row["section_type"] or "")),
-                            ft.DataCell(ft.Text(row["tool_category"] or "")),
-                            ft.DataCell(ft.Text(row["specific_tool"] or "")),
-                            ft.DataCell(ft.Text(row["service"] or "")),
-                            ft.DataCell(ft.Text(row["reservoir"] or "")),
-                            ft.DataCell(ft.Text(str(row["ddi"] or ""))),
-                            ft.DataCell(ft.Text(row["notes"] or "")),
+                            ft.DataCell(ft.Text(str(row["ID"]))),
+                            ft.DataCell(ft.Text(row["RIG_NAME"] or "")),
+                            ft.DataCell(ft.Text(row["WELL_NAME"] or "")),
+                            ft.DataCell(ft.Text(row["JOB_NUMBER"] or "")),
+                            ft.DataCell(ft.Text(row["CLIENT"] or "")),
+                            ft.DataCell(ft.Text(row["WELL_TYPE"] or "")),
+                            ft.DataCell(ft.Text(row["DATE_IN"] or "")),
+                            ft.DataCell(ft.Text(row["DATE_OUT"] or "")),
+                            ft.DataCell(ft.Text(str(row["DAYS_ON_JOB"] or ""))),
+                            ft.DataCell(ft.Text(str(row["SECTION"] or ""))),
+                            ft.DataCell(ft.Text(row["SECTION_TYPE"] or "")),
+                            ft.DataCell(ft.Text(row["TOOL"] or "")),
+                            ft.DataCell(ft.Text(row["TOOL_NAME"] or "")),
+                            ft.DataCell(ft.Text(row["SERVICE"] or "")),
+                            ft.DataCell(ft.Text(row["RESERVOIR"] or "")),
+                            ft.DataCell(ft.Text(str(row["DDI"] or ""))),
+                            ft.DataCell(ft.Text(row["NOTES"] or "")),
                         ],
                     )
                 )
@@ -707,23 +764,23 @@ class Form(ft.Container):
         pdf.set_text_color(0, 0, 0)
         for row in self.data.get_info():
             vals = [
-                str(row["id"]),
-                row["rig_name"] or "",
-                row["well_name"] or "",
-                row["job_number"] or "",
-                row["client"] or "",
-                row["well_type"] or "",
-                row["date_in"] or "",
-                row["date_out"] or "",
-                str(row["days_on_job"] or ""),
-                str(row["section_size"] or ""),
-                row["section_type"] or "",
-                row["tool_category"] or "",
-                row["specific_tool"] or "",
-                row["service"] or "",
-                row["reservoir"] or "",
-                str(row["ddi"] or ""),
-                row["notes"] or "",
+                str(row["ID"]),
+                row["RIG_NAME"] or "",
+                row["WELL_NAME"] or "",
+                row["JOB_NUMBER"] or "",
+                row["CLIENT"] or "",
+                row["WELL_TYPE"] or "",
+                row["DATE_IN"] or "",
+                row["DATE_OUT"] or "",
+                str(row["DAYS_ON_JOB"] or ""),
+                str(row["SECTION"] or ""),
+                row["SECTION_TYPE"] or "",
+                row["TOOL"] or "",
+                row["TOOL_NAME"] or "",
+                row["SERVICE"] or "",
+                row["RESERVOIR"] or "",
+                str(row["DDI"] or ""),
+                row["NOTES"] or "",
             ]
             for v, w in zip(vals, col_widths):
                 pdf.cell(w, 6, v[: int(w / 1.5)], 1, 0, "C")

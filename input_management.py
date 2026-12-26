@@ -9,9 +9,9 @@ class InputManagement:
                  section_size, section_type, tool_category, specific_tool,
                  service, reservoir, date_in, date_out, days_on_job, ddi, notes):
         query = '''INSERT INTO input_data (
-            rig_name, well_name, job_number, client, well_type,
-            section_size, section_type, tool_category, specific_tool,
-            service, reservoir, date_in, date_out, days_on_job, ddi, notes
+            RIG_NAME, WELL_NAME, JOB_NUMBER, CLIENT, WELL_TYPE,
+            SECTION, SECTION_TYPE, TOOL, TOOL_NAME,
+            SERVICE, RESERVOIR, DATE_IN, DATE_OUT, DAYS_ON_JOB, DDI, NOTES
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'''
         self.connection.execute(query, (
             rig_name, well_name, job_number, client, well_type,
@@ -27,7 +27,7 @@ class InputManagement:
         return cursor.fetchall()
 
     def delete_info(self, info_id):
-        query = "DELETE FROM input_data WHERE id = ?"
+        query = "DELETE FROM input_data WHERE ID = ?"
         self.connection.execute(query, (info_id,))
         self.connection.commit()
 
@@ -35,11 +35,11 @@ class InputManagement:
                     section_size, section_type, tool_category, specific_tool,
                     service, reservoir, date_in, date_out, days_on_job, ddi, notes):
         query = '''UPDATE input_data SET
-            rig_name = ?, well_name = ?, job_number = ?, client = ?, well_type = ?,
-            section_size = ?, section_type = ?, tool_category = ?, specific_tool = ?,
-            service = ?, reservoir = ?, date_in = ?, date_out = ?, days_on_job = ?,
-            ddi = ?, notes = ?
-            WHERE id = ?'''
+            RIG_NAME = ?, WELL_NAME = ?, JOB_NUMBER = ?, CLIENT = ?, WELL_TYPE = ?,
+            SECTION = ?, SECTION_TYPE = ?, TOOL = ?, TOOL_NAME = ?,
+            SERVICE = ?, RESERVOIR = ?, DATE_IN = ?, DATE_OUT = ?, DAYS_ON_JOB = ?,
+            DDI = ?, NOTES = ?
+            WHERE ID = ?'''
         self.connection.execute(query, (
             rig_name, well_name, job_number, client, well_type,
             section_size, section_type, tool_category, specific_tool,
