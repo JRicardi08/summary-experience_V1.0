@@ -54,10 +54,10 @@ class Form(ft.Container):
         )
 
         # Row 1: Basic info
-        self.rig_name = ft.TextField(hint_text="Rig Name (e.g. GP7600)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.well_name = ft.TextField(hint_text="Well Name (e.g. XN-12)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.job_number = ft.TextField(hint_text="Job Number (e.g. AD-24)", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.client = ft.TextField(hint_text="Client", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.rig_name = ft.TextField(label="Rig", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.well_name = ft.TextField(label="Well", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.job_number = ft.TextField(label="Job #", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.client = ft.TextField(label="Client", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Date pickers (added to page.overlay in did_mount; opened via calendar suffix_icon)
         self.date_picker_in = ft.DatePicker(
@@ -69,8 +69,7 @@ class Form(ft.Container):
 
         # Row 2: Dates
         self.date_in = ft.TextField(
-            hint_text="Date In",
-            height=46,
+            label="Date In",
             border_color="#007AFF",
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
@@ -81,8 +80,7 @@ class Form(ft.Container):
             expand=1,
         )
         self.date_out = ft.TextField(
-            hint_text="Date Out",
-            height=46,
+            label="Date Out",
             border_color="#007AFF",
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
@@ -93,8 +91,7 @@ class Form(ft.Container):
             expand=1,
         )
         self.days_on_job = ft.TextField(
-            hint_text="Days on Job",
-            height=46,
+            label="Days",
             border_color="#007AFF",
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=ft.InputFilter(allow=True, regex_string=r"^[0-9.]*$"),  # Integer only
@@ -103,7 +100,7 @@ class Form(ft.Container):
             expand=1,
         )
         self.well_type = ft.Dropdown(
-            height=46,
+            label="Well Type",
             border_color="#007AFF",
             text_size=13,
             dense=True,
@@ -118,8 +115,7 @@ class Form(ft.Container):
 
         # Row 3: Section details
         self.section_size = ft.TextField(
-            hint_text="Section Size (inches) (e.g. 8.5)",
-            height=46,
+            label="Section (in)",
             border_color="#007AFF",
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals like 8.5, 12.25
@@ -128,7 +124,7 @@ class Form(ft.Container):
             expand=1,
         )
         self.section_type = ft.Dropdown(
-            height=46,
+            label="Section Type",
             border_color="#007AFF",
             text_size=13,
             dense=True,
@@ -147,7 +143,7 @@ class Form(ft.Container):
 
         # Row 4: Tool details
         self.tool_category = ft.Dropdown(
-            height=46,
+            label="Tool Cat.",
             border_color="#007AFF",
             text_size=13,
             dense=True,
@@ -159,11 +155,11 @@ class Form(ft.Container):
                 ft.DropdownOption("Motor"),
             ],
         )
-        self.specific_tool = ft.TextField(hint_text="Specific Tool", height=46, border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.specific_tool = ft.TextField(label="Specific Tool", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Row 5: Service & Reservoir
         self.service = ft.Dropdown(
-            height=46,
+            label="Service",
             border_color="#007AFF",
             text_size=13,
             dense=True,
@@ -179,7 +175,7 @@ class Form(ft.Container):
             ],
         )
         self.reservoir = ft.Dropdown(
-            height=46,
+            label="Reservoir",
             border_color="#007AFF",
             text_size=13,
             dense=True,
@@ -191,8 +187,7 @@ class Form(ft.Container):
             ],
         )
         self.ddi = ft.TextField(
-            hint_text="DDI (e.g. 6.6)",
-            height=46,
+            label="DDI",
             border_color="#007AFF",
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals
@@ -200,7 +195,7 @@ class Form(ft.Container):
             dense=True,
             expand=1,
         )
-        self.notes = ft.TextField(hint_text="Notes", height=46, border_color="#007AFF", text_size=13, dense=True, multiline=True, min_lines=2, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.notes = ft.TextField(label="Notes", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Data Table with all columns
         self.data_table = ft.DataTable(
@@ -235,14 +230,14 @@ class Form(ft.Container):
         # Row 1: date_in, rig_name, well_name, job_number, client, reservoir, ddi, notes
         self.row1 = ft.Row(
             controls=[
-                self.date_in,
-                self.rig_name,
-                self.well_name,
-                self.job_number,
-                self.client,
-                self.reservoir,
-                self.ddi,
-                self.notes,
+                self._wrap(self.date_in),
+                self._wrap(self.rig_name),
+                self._wrap(self.well_name),
+                self._wrap(self.job_number),
+                self._wrap(self.client),
+                self._wrap(self.reservoir),
+                self._wrap(self.ddi),
+                self._wrap(self.notes),
             ],
             alignment=ft.MainAxisAlignment.SPACE_EVENLY,
             spacing=10,
@@ -252,14 +247,14 @@ class Form(ft.Container):
         # service, section_type, tool_category, specific_tool
         self.row2 = ft.Row(
             controls=[
-                self.date_out,
-                self.days_on_job,
-                self.well_type,
-                self.section_size,
-                self.service,
-                self.section_type,
-                self.tool_category,
-                self.specific_tool,
+                self._wrap(self.date_out),
+                self._wrap(self.days_on_job),
+                self._wrap(self.well_type),
+                self._wrap(self.section_size),
+                self._wrap(self.service),
+                self._wrap(self.section_type),
+                self._wrap(self.tool_category),
+                self._wrap(self.specific_tool),
             ],
             alignment=ft.MainAxisAlignment.SPACE_EVENLY,
             spacing=10,
@@ -271,10 +266,12 @@ class Form(ft.Container):
                 ft.TextButton(
                     width=100,
                     height=40,
-                    icon=ft.Icons.SAVE,
-                    icon_color="white",
+                    content=ft.Row(
+                        [ft.Icon(ft.Icons.SAVE, color="white", size=16), ft.Text("Save", size=13, color="white")],
+                        tight=True,
+                        spacing=4,
+                    ),
                     style=ft.ButtonStyle(
-                        color="white",
                         bgcolor="#007AFF",
                         shape=ft.RoundedRectangleBorder(radius=10),
                     ),
@@ -283,10 +280,12 @@ class Form(ft.Container):
                 ft.TextButton(
                     width=100,
                     height=40,
-                    icon=ft.Icons.UPDATE,
-                    icon_color="white",
+                    content=ft.Row(
+                        [ft.Icon(ft.Icons.UPDATE, color="white", size=16), ft.Text("Update", size=13, color="white")],
+                        tight=True,
+                        spacing=4,
+                    ),
                     style=ft.ButtonStyle(
-                        color="white",
                         bgcolor="#007AFF",
                         shape=ft.RoundedRectangleBorder(radius=10),
                     ),
@@ -295,10 +294,12 @@ class Form(ft.Container):
                 ft.TextButton(
                     width=100,
                     height=40,
-                    icon=ft.Icons.CLEAR,
-                    icon_color="white",
+                    content=ft.Row(
+                        [ft.Icon(ft.Icons.CLEAR, color="white", size=16), ft.Text("Clear", size=13, color="white")],
+                        tight=True,
+                        spacing=4,
+                    ),
                     style=ft.ButtonStyle(
-                        color="white",
                         bgcolor="#007AFF",
                         shape=ft.RoundedRectangleBorder(radius=10),
                     ),
@@ -324,7 +325,6 @@ class Form(ft.Container):
         )
 
         self.table = ft.Container(
-            bgcolor="#222222",
             border_radius=10,
             padding=10,
             expand=True,
@@ -488,7 +488,36 @@ class Form(ft.Container):
         self.page.overlay.append(self.date_picker_in)
         self.page.overlay.append(self.date_picker_out)
         self.page.update()
+        self._refresh_colors()
         self.show_data()
+
+    def _refresh_colors(self):
+        """Apply theme-aware surface colors to the DataTable wrapper."""
+        dark = self.page.theme_mode == ft.ThemeMode.DARK
+        self.table.bgcolor = ft.Colors.SURFACE if not dark else "#1e1e1e"
+        self.table.update()
+
+    def _snack(self, message: str, is_error: bool = False):
+        """Show a temporary SnackBar feedback message."""
+        self.page.open(
+            ft.SnackBar(
+                content=ft.Text(message, color=ft.Colors.WHITE),
+                bgcolor=ft.Colors.RED if is_error else ft.Colors.GREEN,
+                duration=2000,
+            )
+        )
+
+    def _wrap(self, control):
+        """Wrap a form control in a fixed-height container so TextField and
+        Dropdown render at identical visual height across both form rows."""
+        return ft.Container(
+            content=control,
+            height=50,
+            expand=1,
+            border_radius=8,
+            alignment=ft.Alignment(0, 0),
+            border=ft.Border.all(1, ft.Colors.OUTLINE),
+        )
 
     def _toggle_rail(self, e):
         """Collapse / expand the left NavigationRail sidebar."""
@@ -509,6 +538,7 @@ class Form(ft.Container):
         self.theme_button.tooltip = (
             "Switch to dark mode" if is_dark else "Switch to light mode"
         )
+        self._refresh_colors()
         self.page.update()
 
     # --- Data Operations ---
@@ -545,33 +575,39 @@ class Form(ft.Container):
     def add_data(self, e):
         required = [self.rig_name, self.well_name, self.job_number, self.client]
         if not all(f.value for f in required):
+            self._snack("Please fill required fields (Rig, Well, Job #, Client).", is_error=True)
             return
 
         # Check duplicate
         for row in self.data.get_info():
             if row["RIG_NAME"] == self.rig_name.value and row["WELL_NAME"] == self.well_name.value:
+                self._snack("Record already exists for this Rig + Well.", is_error=True)
                 return
 
         self.clean_fields()
-        self.data.add_info(
-            self.rig_name.value,
-            self.well_name.value,
-            self.job_number.value,
-            self.client.value,
-            self.well_type.value,
-            float(self.section_size.value) if self.section_size.value else None,
-            self.section_type.value,
-            self.tool_category.value,
-            self.specific_tool.value,
-            self.service.value,
-            self.reservoir.value,
-            self.date_in.value,
-            self.date_out.value,
-            int(self.days_on_job.value) if self.days_on_job.value else None,
-            float(self.ddi.value) if self.ddi.value else None,
-            self.notes.value,
-        )
-        self.show_data()
+        try:
+            self.data.add_info(
+                self.rig_name.value,
+                self.well_name.value,
+                self.job_number.value,
+                self.client.value,
+                self.well_type.value,
+                float(self.section_size.value) if self.section_size.value else None,
+                self.section_type.value,
+                self.tool_category.value,
+                self.specific_tool.value,
+                self.service.value,
+                self.reservoir.value,
+                self.date_in.value,
+                self.date_out.value,
+                int(self.days_on_job.value) if self.days_on_job.value else None,
+                float(self.ddi.value) if self.ddi.value else None,
+                self.notes.value,
+            )
+            self.show_data()
+            self._snack("Record saved!")
+        except Exception as ex:
+            self._snack(f"Save failed: {ex}", is_error=True)
 
     def get_index(self, e):
         if e.control.selected:
