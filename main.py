@@ -46,18 +46,21 @@ class Form(ft.Container):
         self.search_field = ft.TextField(
             hint_text="Search",
             suffix_icon=ft.Icons.SEARCH,
-            border_color="#007AFF",
+            border_color=ft.Colors.OUTLINE_VARIANT,
             border=ft.InputBorder.OUTLINE,
-            label_style=ft.TextStyle(color="white"),
+            height=44,
+            dense=True,
+            text_size=13,
+            content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             on_change=self.search_data,
             width=300,
         )
 
         # Row 1: Basic info
-        self.rig_name = ft.TextField(label="Rig", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.well_name = ft.TextField(label="Well", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.job_number = ft.TextField(label="Job #", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
-        self.client = ft.TextField(label="Client", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.rig_name = ft.TextField(hint_text="Rig", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.well_name = ft.TextField(hint_text="Well", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.job_number = ft.TextField(hint_text="Job #", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.client = ft.TextField(hint_text="Client", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Date pickers (added to page.overlay in did_mount; opened via calendar suffix_icon)
         self.date_picker_in = ft.DatePicker(
@@ -69,8 +72,11 @@ class Form(ft.Container):
 
         # Row 2: Dates
         self.date_in = ft.TextField(
-            label="Date In",
-            border_color="#007AFF",
+            hint_text="Date In",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
             suffix_icon=ft.Icons.CALENDAR_MONTH,
@@ -80,8 +86,11 @@ class Form(ft.Container):
             expand=1,
         )
         self.date_out = ft.TextField(
-            label="Date Out",
-            border_color="#007AFF",
+            hint_text="Date Out",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             read_only=True,
             suffix_icon=ft.Icons.CALENDAR_MONTH,
@@ -91,8 +100,11 @@ class Form(ft.Container):
             expand=1,
         )
         self.days_on_job = ft.TextField(
-            label="Days",
-            border_color="#007AFF",
+            hint_text="Days",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=ft.InputFilter(allow=True, regex_string=r"^[0-9.]*$"),  # Integer only
             text_size=13,
@@ -100,8 +112,11 @@ class Form(ft.Container):
             expand=1,
         )
         self.well_type = ft.Dropdown(
-            label="Well Type",
-            border_color="#007AFF",
+            hint_text="Well Type",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             text_size=13,
             dense=True,
             expand=1,
@@ -115,8 +130,11 @@ class Form(ft.Container):
 
         # Row 3: Section details
         self.section_size = ft.TextField(
-            label="Section (in)",
-            border_color="#007AFF",
+            hint_text="Section (in)",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals like 8.5, 12.25
             text_size=13,
@@ -124,8 +142,11 @@ class Form(ft.Container):
             expand=1,
         )
         self.section_type = ft.Dropdown(
-            label="Section Type",
-            border_color="#007AFF",
+            hint_text="Section Type",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             text_size=13,
             dense=True,
             expand=1,
@@ -143,8 +164,11 @@ class Form(ft.Container):
 
         # Row 4: Tool details
         self.tool_category = ft.Dropdown(
-            label="Tool Cat.",
-            border_color="#007AFF",
+            hint_text="Tool Cat.",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             text_size=13,
             dense=True,
             expand=1,
@@ -155,12 +179,15 @@ class Form(ft.Container):
                 ft.DropdownOption("Motor"),
             ],
         )
-        self.specific_tool = ft.TextField(label="Specific Tool", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.specific_tool = ft.TextField(hint_text="Specific Tool", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Row 5: Service & Reservoir
         self.service = ft.Dropdown(
-            label="Service",
-            border_color="#007AFF",
+            hint_text="Service",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             text_size=13,
             dense=True,
             expand=1,
@@ -175,8 +202,11 @@ class Form(ft.Container):
             ],
         )
         self.reservoir = ft.Dropdown(
-            label="Reservoir",
-            border_color="#007AFF",
+            hint_text="Reservoir",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             text_size=13,
             dense=True,
             expand=1,
@@ -187,23 +217,23 @@ class Form(ft.Container):
             ],
         )
         self.ddi = ft.TextField(
-            label="DDI",
-            border_color="#007AFF",
+            hint_text="DDI",
+            border_color=ft.Colors.OUTLINE_VARIANT,
+            border_radius=8,
+            focused_border_color=ft.Colors.OUTLINE_VARIANT,
+            height=44,
             content_padding=ft.Padding.symmetric(horizontal=10, vertical=8),
             input_filter=DECIMAL_FILTER,  # Allow decimals
             text_size=13,
             dense=True,
             expand=1,
         )
-        self.notes = ft.TextField(label="Notes", border_color="#007AFF", text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
+        self.notes = ft.TextField(hint_text="Notes", border_color=ft.Colors.OUTLINE_VARIANT, border_radius=8, focused_border_color=ft.Colors.OUTLINE_VARIANT, height=44, text_size=13, dense=True, expand=1, content_padding=ft.Padding.symmetric(horizontal=10, vertical=8))
 
         # Data Table with all columns
         self.data_table = ft.DataTable(
             expand=True,
-            bgcolor="#222222",
             border=ft.Border.all(2, "#007AFF"),
-            data_row_color={"primary_color": "#007AFF", "secondary_color": "#2d2d2d"},
-            heading_row_color={"primary_color": "#007AFF", "secondary_color": "#222222"},
             border_radius=5,
             show_checkbox_column=True,
             columns=[
@@ -344,7 +374,13 @@ class Form(ft.Container):
                     ft.Column(
                         expand=True,
                         scroll=ft.ScrollMode.AUTO,
-                        controls=[ft.ResponsiveRow([self.data_table], expand=True)],
+                        controls=[
+                            ft.Row(
+                                [self.data_table],
+                                scroll=ft.ScrollMode.ALWAYS,
+                                expand=True,
+                            ),
+                        ],
                     ),
                 ],
             ),
@@ -492,9 +528,9 @@ class Form(ft.Container):
         self.show_data()
 
     def _refresh_colors(self):
-        """Apply theme-aware surface colors to the DataTable wrapper."""
-        dark = self.page.theme_mode == ft.ThemeMode.DARK
-        self.table.bgcolor = ft.Colors.SURFACE if not dark else "#1e1e1e"
+        """Keep the DataTable wrapper background transparent so it blends
+        cleanly with the dark/light page theme."""
+        self.table.bgcolor = None
         self.table.update()
 
     def _snack(self, message: str, is_error: bool = False):
@@ -509,14 +545,14 @@ class Form(ft.Container):
 
     def _wrap(self, control):
         """Wrap a form control in a fixed-height container so TextField and
-        Dropdown render at identical visual height across both form rows."""
+        Dropdown render at identical visual height across both form rows.
+        The wrapper keeps no border of its own: the wrapped control carries
+        the single subtle OUTLINE_VARIANT border (radius 8, height 44)."""
         return ft.Container(
             content=control,
-            height=50,
+            height=44,
             expand=1,
-            border_radius=8,
             alignment=ft.Alignment(0, 0),
-            border=ft.Border.all(1, ft.Colors.OUTLINE),
         )
 
     def _toggle_rail(self, e):

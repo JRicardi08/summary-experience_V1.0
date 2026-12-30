@@ -6,16 +6,15 @@
 - **Flet 1.x App (`main.py`):** Launches cleanly with `.venv/bin/python main.py`.
 - **Flet 1.x API Rules (Must Follow):** Always use `ft.run(main)`, `ft.border.all` (lowercase), `ft.Alignment(x,y)` programmatic, `ft.InputFilter(allow=True, regex_string=r"^[0-9]*\.?[0-9]*$")`, `on_select_change` (NOT `on_select_changed`), and `did_mount()` for initial table loading.
 
-## Completed Work (2025-12-20 → 2026-12-26)
+## Completed Work (2025-12-20 → 2026-12-30)
 All prior work is complete and verified with `.venv/bin/python main.py` launching cleanly.
 
-### Logbook UI Polish (Round 4 — `main.py`)
-- **IndexError fix:** All `sqlite3.Row` key lookups aligned with exact UPPERCASE DB column names (`ID`, `RIG_NAME`, `WELL_NAME`, `JOB_NUMBER`, `CLIENT`, `WELL_TYPE`, `DATE_IN`, `DATE_OUT`, `DAYS_ON_JOB`, `SECTION`, `SECTION_TYPE`, `TOOL`, `TOOL_NAME`, `SERVICE`, `RESERVOIR`, `DDI`, `NOTES`). Zero mismatches.
-- **DataTable theme visibility:** Removed solid light-gray wrapper `bgcolor`; added `_refresh_colors()` applying theme-aware `ft.Colors.SURFACE` (light) / `#1e1e1e` (dark), called in `did_mount()` and `_toggle_theme()`.
-- **Save feedback & validation:** `add_data()` validates required fields (Rig, Well, Job #, Client), checks duplicates, try/except with `self.page.open(ft.SnackBar(...))` success/error SnackBars, then `show_data()` reload.
-- **True uniform control height:** Added `_wrap()` helper (`ft.Container(height=50, expand=1, border_radius=8, alignment=ft.Alignment(0,0), border=ft.Border.all(1, ft.Colors.OUTLINE))`) wrapping every Row 1/2 control so TextField & Dropdown render at identical height.
-- **Labels & button text:** All 16 fields have concise labels; action buttons show "Save"/"Update"/"Clear" via `content=ft.Row([Icon, Text])`.
-- **`ft.alignment.center` fix:** uses `ft.Alignment(0, 0)` (not the non-existent `ft.alignment.center`).
+### Logbook UI Polish (Round 5 — `main.py`, 2026-12-30)
+- **Removed double borders:** `_wrap()` wrapper Containers no longer render their own `border=ft.Border.all(...)` — each wrapped TextField/Dropdown carries exactly ONE subtle border (`border_color=ft.Colors.OUTLINE_VARIANT`, `border_radius=8`).
+- **Replaced floating labels:** `label=` → `hint_text=` on all 16 form inputs + Search field, so nothing floats into the top border on focus.
+- **Exact uniform height (44px) & no wrapping:** Every TextField/Dropdown set `height=44`, `text_size=13`, `dense=True`, `content_padding=ft.Padding.symmetric(horizontal=10, vertical=8)`; `_wrap()` height reduced 50 → 44 to match controls exactly (fixes 'Reservoir' wrapping to two lines).
+- **Gray rectangle below Search removed:** Removed solid `bgcolor="#222222"` from `ft.DataTable`; `_refresh_colors()` now sets `table.bgcolor = None` so the table blends cleanly with dark/light themes. All rows from `input.db` render visible.
+- **Horizontal DataTable scrolling:** Wrapped `self.data_table` in `ft.Row([self.data_table], scroll=ft.ScrollMode.ALWAYS, expand=True)` inside a vertically scrollable `ft.Column(scroll=ft.ScrollMode.AUTO, expand=True)` so all 17 columns scroll horizontally.
 
 ### Database (`input.db`) recovery
 - `input.db` was accidentally restored from `HEAD` (old 9-column pre-migration schema, 12 rows incl. ID 15), which broke the app (`row["WELL_TYPE"]` IndexError — `WELL_TYPE` doesn't exist in the 9-col schema).
@@ -23,18 +22,18 @@ All prior work is complete and verified with `.venv/bin/python main.py` launchin
 - Guardrail reaffirmed: never overwrite `input.db` records; always verify schema before restoring.
 
 ### Earlier completed work (retained)
-- NavigationRail sidebar with collapsible MENU/MENU_OPEN toggle; dark/light mode toggle (DARK_MODE/LIGHT_MODE); symmetric 2-row Card form; DatePicker + auto `days_on_job`; dark DataTable row color; all 16 inputs at `height=46`/`dense=True` with hint examples; `notes` single-line for height consistency.
+- NavigationRail sidebar with collapsible MENU/MENU_OPEN toggle; dark/light mode toggle (DARK_MODE/LIGHT_MODE); symmetric 2-row Card form; DatePicker + auto `days_on_job`; dark DataTable row color; all 16 inputs at `height=44`/`dense=True` with hint text (no floating labels); `notes` single-line for height consistency.
 
 ### Files Changed
 | File | Change Type |
 |------|-------------|
-| `main.py` | IndexError key alignment, DataTable theme colors, `_wrap()` uniform height, Save validation+SnackBar, labels/button text, `_refresh_colors()`, `_toggle_theme()`, `_toggle_rail()` |
+| `main.py` | IndexError key alignment, DataTable theme colors + transparent bgcolor, `_wrap()` uniform height (no wrapper border), `label=`→`hint_text=`, 44px height/no wrapping, horizontal DataTable scrolling, Save validation+SnackBar, labels/button text, `_refresh_colors()`, `_toggle_theme()`, `_toggle_rail()` |
 | `input_management.py` | UPPERCASE column names in INSERT/UPDATE/DELETE SQL (prior round; verified unchanged) |
 | `input.db` | Restored from HEAD (row ID 15 recovered; 12 rows total) |
 
 ## Remaining UI Bugs (All Resolved)
-- **Form height (#1):** Fixed via `_wrap()` containers (`height=50`) on all Row 1/2 controls — all TextFields/Dropdowns render at identical height.
-- **Light-gray DataTable background (#2):** Fixed via `_refresh_colors()` + removed solid wrapper `bgcolor`; theme-aware `SURFACE`/`#1e1e1e`.
+- **Form height (#1):** Fixed — `_wrap()` height 44 (no wrapper border), all inputs `height=44`/`dense=True`/`text_size=13`; TextFields & Dropdowns render identical height, no text wrapping.
+- **Light-gray DataTable background (#2):** Fixed — removed solid wrapper `bgcolor="#222222"`; `_refresh_colors()` sets `table.bgcolor = None` (theme-transparent); horizontal scrolling added via `ft.Row(scroll=ft.ScrollMode.ALWAYS)`.
 - **Empty-state on first load (#3):** Verified — `did_mount()` calls `show_data()`, populates all rows from `input.db` (now 12 rows incl. ID 15).
 - **`on_select_changed` vs `on_select_change` (#4):** Code uses correct `on_select_change`; docs consistent.
 
