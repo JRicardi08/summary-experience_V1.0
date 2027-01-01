@@ -12,7 +12,7 @@ All prior work is complete and verified with `.venv/bin/python main.py` launchin
 ### Logbook UI Polish (Round 5 — `main.py`, 2026-12-30)
 - **Removed double borders:** `_wrap()` wrapper Containers no longer render their own `border=ft.Border.all(...)` — each wrapped TextField/Dropdown carries exactly ONE subtle border (`border_color=ft.Colors.OUTLINE_VARIANT`, `border_radius=8`).
 - **Replaced floating labels:** `label=` → `hint_text=` on all 16 form inputs + Search field, so nothing floats into the top border on focus.
-- **Exact uniform height (44px) & no wrapping:** Every TextField/Dropdown set `height=44`, `text_size=13`, `dense=True`, `content_padding=ft.Padding.symmetric(horizontal=10, vertical=8)`; `_wrap()` height reduced 50 → 44 to match controls exactly (fixes 'Reservoir' wrapping to two lines).
+- **Exact uniform height (all 16 form inputs match Date In / Dropdown height):** Removed `dense=True` from all 16 form controls (rows 1–2; `search_field` intentionally left at `dense=True`), changed `content_padding` to `ft.Padding.symmetric(horizontal=12, vertical=14)`, and added `vertical_alignment=ft.CrossAxisAlignment.CENTER` to both `row1` and `row2`. `_wrap()` Container height stays 44px with no wrapper border so TextFields, date TextFields (suffix_icon), and Dropdowns render identical height with no text wrapping.
 - **Gray rectangle below Search removed:** Removed solid `bgcolor="#222222"` from `ft.DataTable`; `_refresh_colors()` now sets `table.bgcolor = None` so the table blends cleanly with dark/light themes. All rows from `input.db` render visible.
 - **Horizontal DataTable scrolling:** Wrapped `self.data_table` in `ft.Row([self.data_table], scroll=ft.ScrollMode.ALWAYS, expand=True)` inside a vertically scrollable `ft.Column(scroll=ft.ScrollMode.AUTO, expand=True)` so all 17 columns scroll horizontally.
 
@@ -22,7 +22,7 @@ All prior work is complete and verified with `.venv/bin/python main.py` launchin
 - Guardrail reaffirmed: never overwrite `input.db` records; always verify schema before restoring.
 
 ### Earlier completed work (retained)
-- NavigationRail sidebar with collapsible MENU/MENU_OPEN toggle; dark/light mode toggle (DARK_MODE/LIGHT_MODE); symmetric 2-row Card form; DatePicker + auto `days_on_job`; dark DataTable row color; all 16 inputs at `height=44`/`dense=True` with hint text (no floating labels); `notes` single-line for height consistency.
+- NavigationRail sidebar with collapsible MENU/MENU_OPEN toggle; dark/light mode toggle (DARK_MODE/LIGHT_MODE); symmetric 2-row Card form; DatePicker + auto `days_on_job`; dark DataTable row color; all 16 inputs at `height=44` with hint text (no floating labels), `dense=True` removed, `content_padding=ft.Padding.symmetric(horizontal=12, vertical=14)`; `notes` single-line for height consistency.
 
 ### Files Changed
 | File | Change Type |
@@ -32,7 +32,7 @@ All prior work is complete and verified with `.venv/bin/python main.py` launchin
 | `input.db` | Restored from HEAD (row ID 15 recovered; 12 rows total) |
 
 ## Remaining UI Bugs (All Resolved)
-- **Form height (#1):** Fixed — `_wrap()` height 44 (no wrapper border), all inputs `height=44`/`dense=True`/`text_size=13`; TextFields & Dropdowns render identical height, no text wrapping.
+- **Form height (#1):** Fixed — removed `dense=True` from all 16 form inputs, `content_padding=ft.Padding.symmetric(horizontal=12, vertical=14)`, `vertical_alignment=ft.CrossAxisAlignment.CENTER` on both `row1`/`row2`; TextFields & Dropdowns render identical height (~44px matching Date In/Dropdown), no text wrapping.
 - **Light-gray DataTable background (#2):** Fixed — removed solid wrapper `bgcolor="#222222"`; `_refresh_colors()` sets `table.bgcolor = None` (theme-transparent); horizontal scrolling added via `ft.Row(scroll=ft.ScrollMode.ALWAYS)`.
 - **Empty-state on first load (#3):** Verified — `did_mount()` calls `show_data()`, populates all rows from `input.db` (now 12 rows incl. ID 15).
 - **`on_select_changed` vs `on_select_change` (#4):** Code uses correct `on_select_change`; docs consistent.
